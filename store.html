@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <link rel="manifest" href="/manifest.json">
+    <script type="module" src="auth-global.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Store - MD Enterprise</title>
+    
+    <link rel="stylesheet" href="desktop.css">
+    <link rel="stylesheet" href="mobile.css" media="(max-width: 768px)">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        .card-buttons { display: flex; gap: 10px; margin-top: 15px; }
+        .btn-cart { background: #f3f4f6; color: #333; border: 1px solid #ddd; padding: 8px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; flex: 1; transition: 0.3s; }
+        .btn-cart:hover { background: #e5e7eb; }
+        .btn-buy { background: var(--primary-purple); color: #fff; padding: 8px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; border: none; flex: 1; transition: 0.3s; }
+        .btn-buy:hover { background: var(--purple-hover); }
+        .card { position: relative; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
+        .card img { width: 100%; height: 150px; object-fit: contain; margin-bottom: 10px; border-radius: 8px; background: #f9f9f9; }
+        
+        /* Modal CSS */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: center; z-index: 999999; padding: 10px; box-sizing: border-box; }
+        .modal-card { background: #fff; padding: 20px; border-radius: 10px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.3); text-align: left; position: relative; box-sizing: border-box; }
+        .modal-card input { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 0.95rem; }
+        .close-btn { position: absolute; top: 10px; right: 15px; font-size: 1.8rem; background: none; border: none; cursor: pointer; color: #666; line-height: 1; }
+        .close-btn:hover { color: #000; }
+        .hidden { display: none !important; }
+        
+        /* Alert */
+        #custom-alert-modal { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #2d132c; color: #fff; padding: 15px 25px; border-radius: 8px; box-shadow: 0 5px 20px rgba(0,0,0,0.3); z-index: 1000000; display: flex; align-items: center; gap: 15px; font-size: 0.95rem; border-left: 5px solid #801336; width: 90%; max-width: 400px; box-sizing: border-box; }
+        #custom-alert-modal button { background: #ee4540; color: #fff; border: none; padding: 8px 14px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            #productModal > div { padding: 15px; width: 95%; }
+            #modalMainImg { height: 200px; }
+            .card-buttons { flex-direction: column; gap: 5px; }
+            .modal-card { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="standalone-solid-header">
+    <div style="display: flex; align-items: center; gap: 10px;">
+        <a href="index.html" style="color: #fff; text-decoration: none; font-size: 1.5rem; padding-right: 5px;" title="Go Back Home">&#8592;</a>
+        <div class="logo-container">
+            <img src="images/maurya_logo.png" alt="MD Enterprise">
+            <h1>MD Enterprise</h1>
+        </div>
+    </div>
+    <nav style="display: flex; align-items: center; gap: 15px; position: relative;">
+        <a href="#" class="nav-icon" title="Search Products" style="color: #fff; font-size: 1.2rem; text-decoration: none; display: flex; align-items: center;">
+            <button id="storeSearchBtn" style="background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center;" title="Search">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+        </a>
+        <div id="store-search-popup" style="display: none; position: absolute; top: 100%; right: 10px; background: #fff; padding: 15px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); width: 320px; z-index: 99999; border: 1px solid #ddd;">
+            <input type="text" id="store-search-input" placeholder="Search products..." style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 0.95rem; box-sizing: border-box; outline: none;">
+            <div id="store-search-results" style="margin-top: 10px; max-height: 300px; overflow-y: auto;"></div>
+        </div>
+        <a href="cart.html" class="nav-icon" title="Cart" style="color: #fff; font-size: 1.2rem; text-decoration: none; position: relative;">
+            🛍️ <span id="cart-count" style="position: absolute; top: -8px; right: -10px; background: red; color: white; border-radius: 50%; padding: 2px 6px; font-size: 0.7rem; display: none;">0</span>
+        </a>
+        <ul style="display: flex; list-style: none; gap: 15px; align-items: center; margin: 0; padding: 0;">
+            <li><a href="index.html" style="color: var(--amazon-accent);">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="packages.html">Packages</a></li>
+            <li><a href="login.html" id="nav-login-link">👤</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="container" style="padding: 20px 10px;">
+    <h2 class="section-title">Complete Hardware Catalog</h2>
+    <p style="text-align: center; margin-bottom: 30px;">Explore our full range of professional tools, fixtures, and hardware equipment.</p>
+    <div class="grid-container" id="store-grid" style="text-align: center; padding: 40px 10px; display: block;">
+        <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem; color: var(--primary-purple);"></i>
+        <p style="margin-top: 10px; color: #666;">Loading products, please wait...</p>
+    </div>
+</div>
+
+<!-- Product View Modal -->
+<div id="productModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 99999; justify-content: center; align-items: center; padding: 10px; box-sizing: border-box;">
+    <div style="background: #fff; padding: 25px; border-radius: 12px; width: 100%; max-width: 500px; position: relative; max-height: 90vh; overflow-y: auto; box-sizing: border-box;">
+        <span onclick="closeProductView()" style="position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; font-weight: bold;">&times;</span>
+        
+        <img id="modalMainImg" src="" alt="Product" style="width: 100%; height: 250px; object-fit: contain; border-radius: 8px; background: #f9f9f9; margin-bottom: 15px;">
+        
+        <div style="display: flex; gap: 10px; margin-bottom: 15px; justify-content: center;">
+            <img id="thumb1" src="" onclick="changeMainImage(this.src)" style="width: 60px; height: 60px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid #ddd;">
+            <img id="thumb2" src="" onclick="changeMainImage(this.src)" style="width: 60px; height: 60px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid #ddd;">
+            <img id="thumb3" src="" onclick="changeMainImage(this.src)" style="width: 60px; height: 60px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid #ddd;">
+        </div>
+
+        <h2 id="modalTitle" style="font-size: 1.2rem; margin-bottom: 10px; color: #333;"></h2>
+        <p id="modalPrice" style="font-size: 1.1rem; color: var(--primary-purple); font-weight: bold; margin-bottom: 15px;"></p>
+        
+        <p id="modalDescription" style="font-size: 0.9rem; color: #555; line-height: 1.6; margin-bottom: 15px;"></p>
+        
+        <button onclick="closeProductView()" style="width: 100%; padding: 12px; background: var(--primary-purple); color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">Close</button>
+    </div>
+</div>
+
+<!-- Custom Alert -->
+<div id="custom-alert-modal" class="hidden">
+    <span id="custom-alert-text"></span>
+    <button id="custom-alert-close-btn">OK</button>
+</div>
+
+<!-- Address Modal -->
+<div id="required-address-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+        <button type="button" class="close-btn" id="close-address-modal" aria-label="Close">×</button>
+        <h3 style="color: var(--primary-purple); margin-bottom: 8px;">📍 Delivery Address & Phone Required</h3>
+        <p style="font-size: 0.85rem; color: #555; margin-bottom: 15px;">Please provide your delivery details so we can process your order and deliver the product to the right address.</p>
+        <form id="mandatory-address-form">
+            <input type="tel" id="pop-phone" placeholder="10-digit Mobile Number *" pattern="[6-9][0-9]{9}" maxlength="10" required>
+            <input type="text" id="pop-address" placeholder="House No. / Street / Village Address *" required>
+            <div style="display: flex; gap: 10px;">
+                <input type="text" id="pop-city" placeholder="City / District *" value="Barabanki" required>
+                <input type="text" id="pop-state" placeholder="State *" value="Uttar Pradesh" required>
+            </div>
+            <input type="text" id="pop-pincode" placeholder="Pincode *" pattern="[0-9]{6}" maxlength="6" required>
+            <input type="url" id="pop-location" placeholder="Google Maps Share Link (Optional)">
+            <p id="modal-error-msg" style="color: #d9534f; font-size: 0.85rem; margin-bottom: 10px;" class="hidden"></p>
+            <button type="submit" id="pop-submit-btn" class="btn-primary" style="width: 100%; padding: 12px; border: none; font-weight: bold; margin-top: 5px; cursor: pointer;">Save & Continue to Payment ➔</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 MD Enterprise. All Rights Reserved.</p>
+</footer>
+
+<script type="module">
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { doc, getDoc, setDoc, collection, getDocs, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbzGwlweGrzwTi3CCH-oj8ATzBpVK19WfPPxgcL7QokH78OUV8DAMg1XRzmMc2OGbe3_WQ/exec';
+
+    let currentUser = null;
+    let currentUserData = {};
+    let productsList = [];
+    let pendingProduct = null;
+    let auth = null;
+    let db = null;
+
+    function showCustomAlert(msg, redirectUrl = null) {
+        const modal = document.getElementById('custom-alert-modal');
+        const text = document.getElementById('custom-alert-text');
+        const closeBtn = document.getElementById('custom-alert-close-btn');
+        if (!modal) { alert(msg); return; }
+        
+        text.textContent = msg;
+        modal.classList.remove('hidden');
+        
+        let closed = false;
+        const handleClose = () => {
+            if (closed) return;
+            closed = true;
+            modal.classList.add('hidden');
+            if (redirectUrl) window.location.href = redirectUrl;
+        };
+        const timer = setTimeout(handleClose, 3500);
+        closeBtn.onclick = () => { clearTimeout(timer); handleClose(); };
+    }
+
+    function showStoreError(msg) {
+        const grid = document.getElementById('store-grid');
+        if (grid) grid.innerHTML = `<p style="color:red; text-align:center; padding:20px;">${msg}</p>`;
+    }
+
+    (async function init() {
+        await Promise.race([
+            new Promise(resolve => {
+                if (window.MDAuth) resolve();
+                else window.addEventListener('md-global-ready', resolve, { once: true });
+            }),
+            new Promise(resolve => setTimeout(resolve, 6000))
+        ]);
+
+        auth = window.MDAuth;
+        db = window.MDDB;
+
+        if (!auth || !db) {
+            console.error("Firebase not initialized. Check auth-global.js.");
+            showStoreError("⚠️ System error: Firebase not loaded. Please refresh the page.");
+            return;
+        }
+
+        try {
+            if (typeof window.MDWaitForUser === 'function') {
+                await Promise.race([
+                    window.MDWaitForUser(),
+                    new Promise(resolve => setTimeout(resolve, 6000))
+                ]);
+            }
+        } catch (e) {
+            console.warn('MDWaitForUser failed:', e);
+        }
+
+        currentUser = auth.currentUser;
+        currentUserData = (window.MDUser && window.MDUser.profile) ? window.MDUser.profile : {};
+
+        onAuthStateChanged(auth, async (user) => {
+            currentUser = user;
+            if (user) {
+                try {
+                    const userDoc = await getDoc(doc(db, "users", user.uid));
+                    currentUserData = userDoc.exists() ? userDoc.data() : {};
+                } catch (err) { console.error(err); }
+                updateCartCount();
+            } else {
+                currentUserData = {};
+            }
+        });
+
+        bindStaticButtons();
+        loadProducts();
+    })();
+
+    function bindStaticButtons() {
+        const closeAddr = document.getElementById('close-address-modal');
+        if (closeAddr) {
+            closeAddr.onclick = () => {
+                document.getElementById('required-address-modal').classList.add('hidden');
+                pendingProduct = null;
+            };
+        }
+
+        const addrForm = document.getElementById('mandatory-address-form');
+        if (addrForm) addrForm.addEventListener('submit', handleAddressSubmit);
+
+        const searchBtn = document.getElementById('storeSearchBtn');
+        if (searchBtn) {
+            searchBtn.onclick = (e) => {
+                e.preventDefault();
+                const popup = document.getElementById('store-search-popup');
+                popup.style.display = popup.style.display === 'none' ? 'block' : 'none';
+            };
+        }
+
+        const searchInput = document.getElementById('store-search-input');
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase().trim();
+                const resultsBox = document.getElementById('store-search-results');
+                resultsBox.innerHTML = '';
+                if (query.length < 2) return;
+                const matches = productsList.filter(item => item.title.toLowerCase().includes(query));
+                if (matches.length === 0) {
+                    resultsBox.innerHTML = '<p style="color:#666; font-size:0.85rem; text-align:center;">No products found.</p>';
+                    return;
+                }
+                matches.forEach(item => {
+                    resultsBox.innerHTML += `
+                        <a href="#" onclick="openProductView('${item.id}'); return false;" style="display: block; padding: 10px; border-bottom: 1px solid #eee; text-decoration: none; color: #333;">
+                            <div style="font-size: 0.9rem; font-weight: 700; color: var(--primary-purple);">🛒 ${item.title}</div>
+                            <div style="font-size: 0.8rem; color: #666;">₹${item.price}</div>
+                        </a>
+                    `;
+                });
+            });
+        }
+
+        const productModal = document.getElementById('productModal');
+        if (productModal) {
+            productModal.addEventListener('click', (e) => {
+                if (e.target === productModal) {
+                    closeProductView();
+                }
+            });
+        }
+    }
+
+    async function loadProducts() {
+        const cachedData = localStorage.getItem('md_store_products');
+        const cachedTime = localStorage.getItem('md_store_time');
+        const now = new Date().getTime();
+
+        if (cachedData && cachedTime && (now - cachedTime < 10 * 60 * 1000)) {
+            try {
+                productsList = JSON.parse(cachedData);
+                renderProducts(productsList);
+                return;
+            } catch (e) {}
+        }
+
+        try {
+            const response = await fetch(GOOGLE_SHEET_API_URL);
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            const data = await response.json();
+            productsList = data.filter(item => item.type === 'product');
+            localStorage.setItem('md_store_products', JSON.stringify(productsList));
+            localStorage.setItem('md_store_time', new Date().getTime());
+            renderProducts(productsList);
+        } catch (error) {
+            console.error('Error loading products:', error);
+            if (cachedData) {
+                try {
+                    productsList = JSON.parse(cachedData);
+                    renderProducts(productsList);
+                    return;
+                } catch (e) {}
+            }
+            showStoreError("⚠️ Failed to load products. Please check your internet and refresh.");
+        }
+    }
+
+    function renderProducts(products) {
+        const grid = document.getElementById('store-grid');
+        if (!grid) return;
+        grid.style.display = 'grid';
+        grid.innerHTML = '';
+        if (products.length === 0) {
+            grid.innerHTML = '<p style="text-align: center; width: 100%;">No products found.</p>';
+            return;
+        }
+        let htmlContent = '';
+        products.forEach(product => {
+            const mainImg = product.imageUrl1 || product.imageUrl || 'https://via.placeholder.com/150';
+            htmlContent += `
+                <div class="card" onclick="openProductView('${product.id}')">
+                    <img src="${mainImg}" alt="${product.title}">
+                    <h3>${product.title}</h3>
+                    <p>₹${product.price}</p>
+                    <div class="card-buttons">
+                        <button type="button" onclick="event.stopPropagation(); gridAddToCart('${product.id}')" class="btn-cart">Add to Cart</button>
+                        <button type="button" onclick="event.stopPropagation(); gridBuyNow('${product.id}')" class="btn-buy">Buy Now</button>
+                    </div>
+                </div>
+            `;
+        });
+        grid.innerHTML = htmlContent;
+    }
+
+    window.gridAddToCart = function(id) { addToCart(id); };
+    window.gridBuyNow = function(id) { buyNow(id); };
+
+    window.openProductView = function(productId) {
+        const product = productsList.find(p => String(p.id) === String(productId));
+        if (!product) return;
+        
+        document.getElementById('modalTitle').textContent = product.title;
+        document.getElementById('modalPrice').textContent = "₹" + product.price;
+        document.getElementById('modalDescription').textContent = product.description || "No description available for this product.";
+        
+        const img1 = product.imageUrl1 || product.imageUrl || 'https://via.placeholder.com/150';
+        const img2 = product.imageUrl2 || img1;
+        const img3 = product.imageUrl3 || img1;
+        
+        document.getElementById('modalMainImg').src = img1;
+        document.getElementById('thumb1').src = img1;
+        document.getElementById('thumb2').src = img2;
+        document.getElementById('thumb3').src = img3;
+        
+        document.getElementById('productModal').style.display = 'flex';
+    };
+
+    window.closeProductView = function() {
+        document.getElementById('productModal').style.display = 'none';
+    };
+
+    window.changeMainImage = function(src) {
+        document.getElementById('modalMainImg').src = src;
+    };
+
+    async function addToCart(productId) {
+        if (!currentUser) {
+            showCustomAlert("🔐 Please log in first to add items to cart.", "login.html");
+            return;
+        }
+        const product = productsList.find(p => String(p.id) === String(productId));
+        if (!product) {
+            showCustomAlert("⚠️ Product not found.", null);
+            return;
+        }
+        try {
+            const cartRef = doc(db, "users", currentUser.uid, "cart", String(product.id));
+            const cartSnap = await getDoc(cartRef);
+            if (cartSnap.exists()) {
+                const currentQty = cartSnap.data().qty || 1;
+                await updateDoc(cartRef, { qty: currentQty + 1 });
+            } else {
+                await setDoc(cartRef, {
+                    id: product.id,
+                    title: product.title,
+                    price: product.price,
+                    imageUrl: product.imageUrl1 || product.imageUrl || '',
+                    weight: product.weight || 0,
+                    is_heavy: product.is_heavy || 'NO',
+                    qty: 1
+                });
+            }
+            showCustomAlert("✅ Item added to cart successfully!", null);
+            updateCartCount();
+        } catch (err) {
+            console.error("Cart error:", err);
+            showCustomAlert("⚠️ Failed to add to cart. Please try again.", null);
+        }
+    }
+
+    async function buyNow(productId) {
+        if (!currentUser) {
+            showCustomAlert("🔐 Please log in to your account first to place an order.", "login.html");
+            return;
+        }
+        const product = productsList.find(p => String(p.id) === String(productId));
+        if (!product) {
+            showCustomAlert("⚠️ Product not found.", null);
+            return;
+        }
+        if (product.is_heavy === 'YES' || product.is_heavy === 'yes') {
+            const msg = encodeURIComponent(`Hi MD Enterprise, I want to buy: ${product.title} (₹${product.price}). Please share delivery details.`);
+            window.open(`https://wa.me/918176917033?text=${msg}`, '_blank');
+            return;
+        }
+        pendingProduct = product;
+        try {
+            const userDoc = await getDoc(doc(db, "users", currentUser.uid));
+            const data = userDoc.exists() ? userDoc.data() : {};
+            if (!data.phone || !data.address || !data.pincode || !data.city || !data.state) {
+                if (data.phone) document.getElementById('pop-phone').value = data.phone;
+                if (data.address) document.getElementById('pop-address').value = data.address;
+                if (data.city) document.getElementById('pop-city').value = data.city;
+                if (data.state) document.getElementById('pop-state').value = data.state;
+                if (data.pincode) document.getElementById('pop-pincode').value = data.pincode;
+                const errEl = document.getElementById('modal-error-msg');
+                errEl.classList.add('hidden');
+                errEl.textContent = '';
+                document.getElementById('required-address-modal').classList.remove('hidden');
+            } else {
+                startRazorpayPayment(pendingProduct);
+            }
+        } catch (err) {
+            console.error("Profile check error:", err);
+            showCustomAlert("⚠️ Failed to verify profile. Please try again.", null);
+        }
+    }
+
+    async function handleAddressSubmit(e) {
+        e.preventDefault();
+        if (!currentUser || !pendingProduct) return;
+        const submitBtn = document.getElementById('pop-submit-btn');
+        const errorMsg = document.getElementById('modal-error-msg');
+        submitBtn.disabled = true;
+        submitBtn.textContent = "⏳ Saving & Opening Payment...";
+        errorMsg.classList.add('hidden');
+        const updateData = {
+            phone: document.getElementById('pop-phone').value || '',
+            address: document.getElementById('pop-address').value || '',
+            city: document.getElementById('pop-city').value || 'Barabanki',
+            state: document.getElementById('pop-state').value || 'Uttar Pradesh',
+            pincode: document.getElementById('pop-pincode').value || '',
+            locationUrl: document.getElementById('pop-location').value || '',
+            updatedAt: new Date().toISOString()
+        };
+        try {
+            await setDoc(doc(db, "users", currentUser.uid), updateData, { merge: true });
+            if (window.MDUser && typeof window.MDUser.refresh === 'function') {
+                await window.MDUser.refresh();
+            }
+            currentUserData = { ...currentUserData, ...updateData };
+            document.getElementById('required-address-modal').classList.add('hidden');
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Save & Continue to Payment ➔";
+            startRazorpayPayment(pendingProduct);
+        } catch (err) {
+            console.error("Error saving address:", err);
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Save & Continue to Payment ➔";
+            errorMsg.textContent = "❌ Could not save details. Please check your network and try again.";
+            errorMsg.classList.remove('hidden');
+        }
+    }
+
+    async function startRazorpayPayment(product) {
+        try {
+            if (!currentUser || !currentUser.uid) {
+                showCustomAlert("🔐 Please log in to your account first to place an order.", "login.html");
+                return;
+            }
+
+            const response = await fetch('/api/create-order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    amount: product.price,
+                    currency: "INR",
+                    userId: currentUser.uid,
+                    productId: product.id,
+                    itemType: "product"
+                })
+            });
+
+            const order = await response.json();
+            if (!response.ok || !order.id) {
+                throw new Error(order.error || 'Order creation failed');
+            }
+
+            const options = {
+                key: "rzp_test_U1ZvGyuSm4AOSN",
+                amount: order.amount,
+                currency: order.currency || "INR",
+                name: "MD Enterprise",
+                description: product.title,
+                order_id: order.id,
+                handler: function (response) {
+                    console.log("Payment ID: " + response.razorpay_payment_id);
+                    window.location.href = "payment-success.html?payment_id=" + response.razorpay_payment_id;
+                },
+                prefill: {
+                    name: currentUserData.fullName || (currentUser && currentUser.displayName) || "Customer",
+                    email: (currentUser && currentUser.email) || "",
+                    contact: currentUserData.phone || ""
+                },
+                notes: {
+                    userId: currentUser.uid,
+                    productId: product.id,
+                    itemType: "product",
+                    itemTitle: product.title,
+                    deliveryName: currentUserData.fullName || "Customer",
+                    deliveryPhone: currentUserData.phone,
+                    deliveryAddress: currentUserData.address,
+                    deliveryCity: currentUserData.city,
+                    deliveryPincode: currentUserData.pincode
+                },
+                theme: { color: "#5e2b97" }
+            };
+            const rzp = new Razorpay(options);
+            rzp.open();
+        } catch (err) {
+            console.error("Payment error:", err);
+            showCustomAlert("⚠️ Could not start payment. Please configure Razorpay keys and backend.", null);
+        }
+    }
+
+    async function updateCartCount() {
+        if (!currentUser || !db) return;
+        try {
+            const cartRef = collection(db, "users", currentUser.uid, "cart");
+            const snapshot = await getDocs(cartRef);
+            let totalItems = 0;
+            snapshot.forEach(d => { totalItems += d.data().qty || 1; });
+            const countEl = document.getElementById('cart-count');
+            if (countEl) {
+                if (totalItems > 0) {
+                    countEl.textContent = totalItems;
+                    countEl.style.display = 'block';
+                } else {
+                    countEl.style.display = 'none';
+                }
+            }
+        } catch (err) { console.error(err); }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "md_enterpise",
+  "version": "1.0.0",
+  "description": "MD Enterprise web app / PWA",
+  "main": "index.js",
+  "scripts": {
+    "dev": "netlify dev",
+    "deploy": "netlify deploy --prod"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.5.1",
+    "netlify-cli": "^27.19.0",
+    "razorpay": "^2.9.8"
+  }
+}
