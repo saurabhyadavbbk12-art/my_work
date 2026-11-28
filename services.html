@@ -753,69 +753,6 @@
             min-height: 80px;
         }
 
-        /* File Upload */
-        .file-upload-box {
-            border: 2px dashed #5e2b97;
-            border-radius: 12px;
-            padding: 25px 20px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            background: #f9fbf8;
-            margin-bottom: 12px;
-        }
-
-        .file-upload-box:hover {
-            background: #f0f9ff;
-            border-color: #7c3aed;
-        }
-
-        .file-upload-box .upload-icon { font-size: 2.5rem; margin-bottom: 8px; }
-
-        .file-upload-box .upload-title {
-            font-weight: 700;
-            color: #5e2b97;
-            font-size: 0.95rem;
-            margin-bottom: 4px;
-        }
-
-        .file-upload-box .upload-hint { font-size: 0.78rem; color: #666; }
-
-        .file-preview {
-            background: #e8f5e9;
-            border: 1px solid #a5d6a7;
-            padding: 10px 14px;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 12px;
-            font-size: 0.85rem;
-        }
-
-        .file-preview .file-name {
-            flex: 1;
-            color: #2e7d32;
-            font-weight: 600;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .file-preview .file-remove {
-            background: #dc2626;
-            color: #fff;
-            border: none;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
         /* Info Box */
         .info-box {
             background: #dbeafe;
@@ -831,61 +768,6 @@
         }
 
         .info-box .info-icon { font-size: 1.2rem; flex-shrink: 0; }
-
-        /* Success Screen */
-        .success-screen { text-align: center; padding: 20px; }
-
-        .success-screen .success-icon {
-            font-size: 4rem;
-            margin-bottom: 15px;
-            animation: success-pop 0.5s ease;
-        }
-
-        @keyframes success-pop {
-            0% { transform: scale(0); }
-            50% { transform: scale(1.2); }
-            100% { transform: scale(1); }
-        }
-
-        .success-screen h2 {
-            color: #16a34a;
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-        }
-
-        .success-screen p {
-            color: #666;
-            font-size: 0.9rem;
-            margin-bottom: 20px;
-        }
-
-        .reference-box {
-            background: linear-gradient(135deg, #fef3c7, #fde68a);
-            padding: 20px;
-            border-radius: 12px;
-            margin: 20px 0;
-            border: 2px dashed #f59e0b;
-        }
-
-        .reference-box .ref-label {
-            font-size: 0.78rem;
-            color: #92400e;
-            text-transform: uppercase;
-            font-weight: 700;
-            letter-spacing: 1px;
-            margin-bottom: 6px;
-        }
-
-        .reference-box .ref-id {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: #78350f;
-            letter-spacing: 2px;
-            margin-bottom: 6px;
-            font-family: 'Courier New', monospace;
-        }
-
-        .reference-box .ref-hint { font-size: 0.8rem; color: #92400e; }
 
         /* ============================================
            MOBILE RESPONSIVE
@@ -989,7 +871,6 @@
             .modal-header-cons h3 { font-size: 1rem; }
             .modal-body-cons { padding: 18px; }
             .modal-btn-cons { padding: 11px 16px; font-size: 0.82rem; }
-            .reference-box .ref-id { font-size: 1.4rem; }
         }
 
         @media (max-width: 400px) {
@@ -1040,10 +921,10 @@
     </div>
 
     <!-- ============================================
-         INLINE RATE COMPARISON BANNER (NOW AT TOP)
+         INLINE RATE COMPARISON BANNER (1 OF 3)
          ============================================ -->
     <button class="consultation-link-banner" onclick="openConsultation()">
-        <span class="banner-title">🎁 Upload Your Plumber's List — Get FREE Rate Comparison!</span>
+        <span class="banner-title">🎁 Send Your Plumber's List on WhatsApp — Get FREE Rate Comparison!</span>
         <span class="banner-subtitle">We'll compare rates, list tools & hardware, show brand-wise pricing, and help you save</span>
         <span class="banner-arrow">→</span>
     </button>
@@ -1070,8 +951,7 @@
                 <li>Drainage solutions</li>
                 <li>Bathroom & kitchen setup</li>
             </ul>
-            <div class="price-tag">Starting ₹2,999 <small>(depends on size)</small></div>
-            <button onclick="sendServiceInquiry('Full House Plumbing', 2999)" class="btn-book">💬 Enquire on WhatsApp</button>
+            <button onclick="sendServiceInquiry('Full House Plumbing')" class="btn-book">💬 Enquire on WhatsApp</button>
         </div>
 
         <!-- Card 2: Regular Checkups -->
@@ -1085,11 +965,10 @@
                 <li>Minor repairs included</li>
                 <li>Priority emergency support</li>
             </ul>
-            <div class="price-tag">Starting ₹499 <small>/ month</small></div>
-            <button onclick="sendServiceInquiry('Regular Checkups', 499)" class="btn-book">💬 Enquire on WhatsApp</button>
+            <button onclick="sendServiceInquiry('Regular Checkups')" class="btn-book">💬 Enquire on WhatsApp</button>
         </div>
 
-        <!-- Card 3: Water Tank Cleaning -->
+        <!-- Card 3: Water Tank Cleaning (KEPT AMOUNT) -->
         <div class="service-card-3d">
             <div class="card-icon">💧</div>
             <h3>Water Tank Cleaning</h3>
@@ -1110,7 +989,7 @@
             <h3>Custom Services</h3>
             <p>Have a unique problem? Describe your issue and we'll provide a custom solution through WhatsApp.</p>
             <textarea class="custom-input" placeholder="Describe your issue... (e.g., leaking tap, blocked drain)" rows="3"></textarea>
-            <button onclick="openCustomWhatsApp(this, 'Residential')" class="btn-book">💬 Get Quote</button>
+            <button onclick="openCustomWhatsApp(this, 'Residential')" class="btn-book">💬 Enquire on WhatsApp</button>
         </div>
 
     </div>
@@ -1137,8 +1016,7 @@
                 <li>24/7 emergency support</li>
                 <li>Monthly contract available</li>
             </ul>
-            <div class="price-tag">Custom Quote</div>
-            <button onclick="sendServiceInquiry('Hotel & Restaurant', 'Custom')" class="btn-book">💬 Enquire on WhatsApp</button>
+            <button onclick="sendServiceInquiry('Hotel & Restaurant')" class="btn-book">💬 Enquire on WhatsApp</button>
         </div>
 
         <!-- Card 2: PG / Hostel -->
@@ -1152,8 +1030,7 @@
                 <li>Water supply management</li>
                 <li>Bulk repair packages</li>
             </ul>
-            <div class="price-tag">Custom Quote</div>
-            <button onclick="sendServiceInquiry('PG / Hostel', 'Custom')" class="btn-book">💬 Enquire on WhatsApp</button>
+            <button onclick="sendServiceInquiry('PG / Hostel')" class="btn-book">💬 Enquire on WhatsApp</button>
         </div>
 
         <!-- Card 3: Shop & Office -->
@@ -1167,8 +1044,7 @@
                 <li>Small repair jobs</li>
                 <li>Regular servicing</li>
             </ul>
-            <div class="price-tag">Starting ₹1,999</div>
-            <button onclick="sendServiceInquiry('Shop & Office', 1999)" class="btn-book">💬 Enquire on WhatsApp</button>
+            <button onclick="sendServiceInquiry('Shop & Office')" class="btn-book">💬 Enquire on WhatsApp</button>
         </div>
 
         <!-- Card 4: Construction Projects -->
@@ -1182,8 +1058,7 @@
                 <li>Site consultation</li>
                 <li>Timeline-based delivery</li>
             </ul>
-            <div class="price-tag">Custom Quote</div>
-            <button onclick="sendServiceInquiry('Construction Projects', 'Custom')" class="btn-book">💬 Enquire on WhatsApp</button>
+            <button onclick="sendServiceInquiry('Construction Projects')" class="btn-book">💬 Enquire on WhatsApp</button>
         </div>
 
         <!-- Card 5: Custom Commercial Project -->
@@ -1192,29 +1067,29 @@
             <h3>Custom Commercial Project</h3>
             <p>Have a large-scale or unique commercial requirement? Tell us your needs and get a custom quote through WhatsApp.</p>
             <textarea class="custom-input" placeholder="Describe your project... (e.g., New hotel plumbing, factory setup)" rows="3"></textarea>
-            <button onclick="openCustomWhatsApp(this, 'Commercial')" class="btn-book">💬 Get Custom Quote</button>
+            <button onclick="openCustomWhatsApp(this, 'Commercial')" class="btn-book">💬 Enquire on WhatsApp</button>
         </div>
 
     </div>
 
     <!-- ============================================
-         BIG RATE COMPARISON SECTION
+         BIG RATE COMPARISON SECTION (2 OF 3)
          ============================================ -->
     <div class="big-consultation-section">
         <span class="big-badge">✨ 100% FREE ✨</span>
         <h2>🎁 Free Rate Comparison</h2>
         <p>
-            Show us your plumber's list and get a detailed comparison — we'll list tools, hardware, brand-wise pricing, 
+            Send us your plumber's list on WhatsApp and get a detailed comparison — we'll list tools, hardware, brand-wise pricing, 
             and show you exactly how much you can save. No obligation!
         </p>
         <button onclick="openConsultation()" class="big-cta-btn">
             <span>💬</span>
-            <span>Get Free Rate Comparison Now</span>
+            <span>Send Plumber's List on WhatsApp</span>
         </button>
         <div class="big-features">
             <div class="big-feature">
                 <span class="check">✓</span>
-                <span>Upload Plumber's List</span>
+                <span>Send Plumber's List on WhatsApp</span>
             </div>
             <div class="big-feature">
                 <span class="check">✓</span>
@@ -1241,7 +1116,7 @@
             <a href="https://wa.me/918176917033?text=Hi,%20I%20need%20help%20choosing%20a%20service" target="_blank" class="cta-btn cta-btn-primary">
                 💬 WhatsApp Us
             </a>
-            <a href="tel:+919918582184" class="cta-btn cta-btn-secondary">
+            <a href="tel:+919918582184 +917704810377" class="cta-btn cta-btn-secondary">
                 📞 Call Now
             </a>
         </div>
@@ -1257,11 +1132,11 @@
                 <h3>Login Required</h3>
             </div>
             <div class="modal-body-cons">
-                <p>To submit your free rate comparison, please login first. This helps us:</p>
+                <p>To send your rate comparison details on WhatsApp, please login first:</p>
                 <ul class="check-list">
-                    <li>✅ Track your comparison request</li>
-                    <li>✅ Send you the report securely</li>
-                    <li>✅ Keep your history organized</li>
+                    <li>✅ Auto-fill your name, phone & address</li>
+                    <li>✅ Send your slip directly on WhatsApp</li>
+                    <li>✅ Get fast rate comparison</li>
                 </ul>
                 <div class="modal-buttons-cons">
                     <button onclick="goToLogin()" class="modal-btn-cons modal-btn-primary">
@@ -1285,13 +1160,13 @@
                 <h3>Complete Your Profile</h3>
             </div>
             <div class="modal-body-cons">
-                <p>We need a few details before you can submit your rate comparison:</p>
+                <p>We need a few details before opening WhatsApp for rate comparison:</p>
                 <ul id="profile-check-list" class="check-list">
                     <!-- Dynamically filled by JS -->
                 </ul>
                 <div class="info-box">
                     <span class="info-icon">💡</span>
-                    <span>This helps us contact you and deliver your report properly.</span>
+                    <span>This helps us include your details in the WhatsApp message and reply properly.</span>
                 </div>
                 <div class="modal-buttons-cons">
                     <button onclick="goToProfile()" class="modal-btn-cons modal-btn-primary">
@@ -1306,55 +1181,16 @@
     </div>
 
     <!-- ============================================
-         MODAL: RATE COMPARISON FORM
+         MODAL: RATE COMPARISON FORM (3 OF 3 - WHATSAPP ONLY)
          ============================================ -->
     <div id="form-modal" class="modal-overlay-cons">
         <div class="modal-box-cons">
             <div class="modal-header-cons form">
-                <span class="icon">🎁</span>
-                <h3>Free Rate Comparison</h3>
+                <span class="icon">💬</span>
+                <h3>Send Plumber's List on WhatsApp</h3>
             </div>
             <div class="modal-body-cons" id="form-modal-body">
                 <!-- Form will be injected by JS -->
-            </div>
-        </div>
-    </div>
-
-    <!-- ============================================
-         MODAL: SUCCESS (WITH SHARE ON WHATSAPP)
-         ============================================ -->
-    <div id="success-modal" class="modal-overlay-cons">
-        <div class="modal-box-cons">
-            <div class="modal-header-cons form">
-                <span class="icon">✅</span>
-                <h3>Submitted Successfully!</h3>
-            </div>
-            <div class="modal-body-cons">
-                <div class="success-screen">
-                    <div class="success-icon">🎉</div>
-                    <h2>Thank You!</h2>
-                    <p>Your rate comparison request has been received. Our team will review it and send you the report within 30 minutes to 1 hour.</p>
-                    
-                    <div class="reference-box">
-                        <div class="ref-label">Your Reference ID</div>
-                        <div class="ref-id" id="ref-id-display">CONSULT-XXXX</div>
-                        <div class="ref-hint">Save this ID to check your report status</div>
-                    </div>
-                    
-                    <div class="info-box" style="text-align:left;">
-                        <span class="info-icon">📱</span>
-                        <span><strong>Next step:</strong> Click the button below to share your slip on WhatsApp. This helps us process your comparison faster.</span>
-                    </div>
-                    
-                    <div class="modal-buttons-cons" style="margin-top:20px; flex-direction: column;">
-                        <a href="#" id="whatsapp-share-btn" target="_blank" class="modal-btn-cons modal-btn-whatsapp" style="width:100%;">
-                            📤 Share Slip on WhatsApp
-                        </a>
-                        <button onclick="closeModal('success-modal')" class="modal-btn-cons modal-btn-secondary" style="width:100%;">
-                            Close
-                        </button>
-                    </div>
-                </div>
             </div>
         </div>
     </div>
@@ -1365,13 +1201,14 @@
                 <h3>MD Enterprise</h3>
                 <p>Your trusted destination for professional hardware tools, home fixtures, industrial equipment, and premium paints.</p>
                 <p style="margin-top: 10px;">✉️ <a href="mailto:mauryahardware11@gmail.com">mauryahardware11@gmail.com</a></p>
-                <p>📞 <a href="tel:+919918582184">+91 99185-82184</a></p>
+                <p>📞 <a href="tel:+919918582184 +917704810377">+91 99185-82184, +91 77048-10377</a></p>
+                
             </div>
             <div class="footer-col">
                 <h3>Store Address</h3>
                 <p>📍 Nagar Modd, Dewa Chinaht Road, Barethi, 225003</p>
                 <p>Barabanki, Uttar Pradesh</p>
-                <p style="margin-top: 10px;">💬 <a href="https://wa.me/919918582184?text=Hi%20Maurya%20Hardware,%20I%20found%20you%20on%20your%20website%20and%20want%20to%20know%20more." target="_blank">WhatsApp Us</a></p>
+                <p style="margin-top: 10px;">💬 <a href="https://wa.me/918176917033?text=Hi%20MD%20Enterprise,%20I%20found%20you%20on%20your%20website%20and%20want%20to%20know%20more." target="_blank">WhatsApp Us</a></p>
             </div>
         </div>
         <div class="footer-bottom">
@@ -1380,44 +1217,25 @@
     </footer>
     
     <!-- ============================================
-         FIREBASE + RATE COMPARISON SCRIPT (FIXED - FINAL)
+         FIREBASE AUTH + WHATSAPP SLIP TRANSFER SCRIPT
          ============================================ -->
     <script type="module">
-        // ✅ 1. auth-global.js load होने का इंतज़ार करो
         await new Promise(resolve => {
             if (window.MDAuth) resolve();
             else window.addEventListener('md-global-ready', resolve, { once: true });
         });
 
-        // ✅ 2. अब user load होने का इंतज़ार करो (यह सबसे ज़रूरी है)
         await window.MDWaitForUser();
 
-        // ✅ 3. Firebase modules import करो
-        import { 
-            ref, 
-            uploadBytes, 
-            getDownloadURL 
-        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
         import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { 
-            doc, 
-            getDoc, 
-            collection, 
-            addDoc,
-            serverTimestamp 
-        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        // ✅ 4. Master से auth, db, storage लो
         const auth = window.MDAuth;
         const db = window.MDDB;
-        const storage = window.MDStorage;
 
-        // ✅ 5. अब user guaranteed loaded है — सीधे पकड़ो
         let currentUser = auth.currentUser;
-        let currentUserData = window.MDUser.profile || {};
-        let selectedFile = null;
+        let currentUserData = (window.MDUser && window.MDUser.profile) || {};
 
-        // ✅ 6. Backup — जब user logout/login करे तो data update रहे
         onAuthStateChanged(auth, async (user) => {
             currentUser = user;
             if (user) {
@@ -1483,10 +1301,6 @@
         window.closeModal = function(id) {
             document.getElementById(id).classList.remove('active');
             document.body.style.overflow = '';
-
-            if (id === 'form-modal') {
-                selectedFile = null;
-            }
         };
 
         document.querySelectorAll('.modal-overlay-cons').forEach(overlay => {
@@ -1519,13 +1333,15 @@
         };
 
         // ============================================
-        // RENDER RATE COMPARISON FORM
+        // RENDER RATE COMPARISON FORM (3 OF 3)
         // ============================================
         function renderConsultationForm() {
             const data = currentUserData || {};
+            const fullAddress = `${data.address || ''}${data.city ? ', ' + data.city : ''}${data.pincode ? ' - ' + data.pincode : ''}`;
             const body = document.getElementById('form-modal-body');
+
             body.innerHTML = `
-                <p>Please provide the following details so we can compare rates on your plumber's list:</p>
+                <p>Enter your requirement below, then click <strong>Send Slip on WhatsApp</strong> to attach and send your plumber's slip directly on WhatsApp:</p>
 
                 <div class="form-group-cons">
                     <label>Your Name</label>
@@ -1542,190 +1358,63 @@
                 <div class="form-group-cons">
                     <label>Service Address</label>
                     <input type="text" class="form-input-cons" id="cons-address" 
-                           value="${data.address || ''}${data.city ? ', ' + data.city : ''}${data.pincode ? ' - ' + data.pincode : ''}" readonly>
+                           value="${fullAddress}" readonly>
                 </div>
 
                 <div class="form-group-cons">
-                    <label>Problem Description <span class="required">*</span></label>
+                    <label>Problem / Requirement <span class="required">*</span></label>
                     <textarea class="form-input-cons" id="cons-problem" 
                               placeholder="Describe what needs to be done (e.g., leaking tap in bathroom, pipes replaced in kitchen)" 
                               rows="3" required></textarea>
                 </div>
 
-                <div class="form-group-cons">
-                    <label>Upload Plumber's List / Slip <span class="required">*</span></label>
-                    <div class="file-upload-box" id="file-upload-box" onclick="document.getElementById('cons-file').click()">
-                        <div class="upload-icon">📎</div>
-                        <div class="upload-title">Click to upload your plumber's list</div>
-                        <div class="upload-hint">JPG, PNG, or PDF (Max 10MB)</div>
-                    </div>
-                    <input type="file" id="cons-file" accept="image/*,.pdf" 
-                           style="display:none;" onchange="handleFileSelect(event)">
-                    <div id="file-preview" style="display:none;"></div>
-                </div>
-
                 <div class="info-box">
-                    <span class="info-icon">⏱️</span>
-                    <span>Our team will review your list and send the rate comparison within <strong>30 min - 1 hour</strong>.</span>
+                    <span class="info-icon">📱</span>
+                    <span>No file upload on the website — WhatsApp will open with your details, and you can attach your plumber's slip photo or PDF right inside the WhatsApp chat.</span>
                 </div>
 
                 <p id="cons-error" style="color:#dc2626; font-size:0.85rem; display:none;"></p>
 
                 <div class="modal-buttons-cons">
-                    <button id="submit-cons-btn" onclick="submitConsultation()" class="modal-btn-cons modal-btn-primary">
-                        🚀 Submit for Comparison
+                    <button id="submit-cons-btn" onclick="submitConsultation()" class="modal-btn-cons modal-btn-whatsapp">
+                        💬 Send Slip on WhatsApp
                     </button>
                     <button onclick="closeModal('form-modal')" class="modal-btn-cons modal-btn-secondary">
                         Cancel
                     </button>
                 </div>
             `;
-
-            selectedFile = null;
         }
 
         // ============================================
-        // FILE HANDLING
+        // SEND SLIP DETAILS DIRECTLY TO WHATSAPP
         // ============================================
-        window.handleFileSelect = function(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            if (file.size > 10 * 1024 * 1024) {
-                alert("❌ File is too large. Maximum 10MB allowed.");
-                event.target.value = '';
-                return;
-            }
-
-            const validTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/webp', 'application/pdf'];
-            if (!validTypes.includes(file.type)) {
-                alert("❌ Only JPG, PNG, or PDF files are allowed.");
-                event.target.value = '';
-                return;
-            }
-
-            selectedFile = file;
-            showFilePreview(file);
-        };
-
-        function showFilePreview(file) {
-            const preview = document.getElementById('file-preview');
-            const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
-            
-            preview.style.display = 'flex';
-            preview.className = 'file-preview';
-            preview.innerHTML = `
-                <span style="font-size:1.2rem;">${file.type === 'application/pdf' ? '📄' : '🖼️'}</span>
-                <span class="file-name">${file.name} (${sizeMB} MB)</span>
-                <button class="file-remove" onclick="removeFile()">×</button>
-            `;
-        }
-
-        window.removeFile = function() {
-            selectedFile = null;
-            document.getElementById('cons-file').value = '';
-            document.getElementById('file-preview').style.display = 'none';
-        };
-
-        // ============================================
-        // SUBMIT RATE COMPARISON
-        // ============================================
-        window.submitConsultation = async function() {
+        window.submitConsultation = function() {
             const problem = document.getElementById('cons-problem').value.trim();
             const errorEl = document.getElementById('cons-error');
-            const submitBtn = document.getElementById('submit-cons-btn');
             const data = currentUserData || {};
 
             errorEl.style.display = 'none';
 
             if (!problem) {
-                errorEl.textContent = "❌ Please describe your problem.";
+                errorEl.textContent = "❌ Please describe your problem or requirement.";
                 errorEl.style.display = 'block';
                 return;
             }
 
-            if (!selectedFile) {
-                errorEl.textContent = "❌ Please upload your plumber's list.";
-                errorEl.style.display = 'block';
-                return;
-            }
-
-            submitBtn.disabled = true;
-            submitBtn.textContent = "⏳ Submitting...";
-
-            try {
-                const refId = 'CONSULT-' + Math.random().toString(36).substring(2, 8).toUpperCase();
-                let fileUrl = '';
-
-                // Storage upload (graceful fallback — अगर fail हो तो डेटा फिर भी save हो)
-                try {
-                    const storageRef = ref(storage, 'consultations/' + Date.now() + '_' + selectedFile.name);
-                    const snapshot = await uploadBytes(storageRef, selectedFile);
-                    fileUrl = await getDownloadURL(snapshot.ref);
-                } catch (storageErr) {
-                    console.warn("Storage upload failed, saving without file:", storageErr);
-                    fileUrl = '';
-                }
-
-                // Firestore save
-                await addDoc(collection(db, "consultations"), {
-                    userId: currentUser.uid,
-                    fullName: data.fullName || '',
-                    phone: data.phone || '',
-                    email: data.email || currentUser.email,
-                    address: data.address || '',
-                    city: data.city || '',
-                    pincode: data.pincode || '',
-                    problemDescription: problem,
-                    fileName: selectedFile.name,
-                    fileSize: selectedFile.size,
-                    fileType: selectedFile.type,
-                    fileUrl: fileUrl,
-                    referenceId: refId,
-                    status: 'pending',
-                    submittedAt: serverTimestamp(),
-                    reviewedAt: null,
-                    adminResponse: null,
-                    reportUrl: null
-                });
-
-                console.log("✅ Rate comparison submitted:", refId);
-                showSuccess(refId, problem);
-
-            } catch (err) {
-                console.error("Submit error:", err);
-                errorEl.textContent = "❌ " + (err.message || "Failed to submit. Please try again.");
-                errorEl.style.display = 'block';
-                submitBtn.disabled = false;
-                submitBtn.textContent = "🚀 Submit for Comparison";
-            }
-        };
-
-        // ============================================
-        // SHOW SUCCESS (WITH SHARE ON WHATSAPP)
-        // ============================================
-        function showSuccess(refId, problem) {
-            closeModal('form-modal');
-            document.getElementById('ref-id-display').textContent = refId;
-
-            const data = currentUserData || {};
-
+            const fullAddress = `${data.address || ''}${data.city ? ', ' + data.city : ''}${data.pincode ? ' - ' + data.pincode : ''}`;
             const waMsg = encodeURIComponent(
-                `Hi MD Enterprise,\n\nI have submitted a Free Rate Comparison request.\n\n` +
-                `Reference ID: ${refId}\n` +
-                `Name: ${data.fullName || ''}\n` +
-                `Phone: ${data.phone || ''}\n` +
-                `Problem: ${problem.substring(0, 150)}${problem.length > 150 ? '...' : ''}\n\n` +
-                `I am also sharing my plumber's slip/list on WhatsApp now.\n\n` +
-                `Please compare the rates and send me the report within 30 min - 1 hour.`
+                `Hi MD Enterprise,\n\nI want a FREE Rate Comparison for my plumber's slip/list.\n\n` +
+                `Name: ${data.fullName || 'N/A'}\n` +
+                `Phone: ${data.phone || 'N/A'}\n` +
+                `Address: ${fullAddress || 'N/A'}\n` +
+                `Problem: ${problem}\n\n` +
+                `I am attaching/sending my plumber slip photo/PDF now on WhatsApp.`
             );
 
-            // ✅ Share on WhatsApp — 8176917033
-            document.getElementById('whatsapp-share-btn').href = 
-                `https://wa.me/918176917033?text=${waMsg}`;
-
-            openModal('success-modal');
-        }
+            window.open(`https://wa.me/918176917033?text=${waMsg}`, '_blank');
+            closeModal('form-modal');
+        };
 
         // ============================================
         // CUSTOM WHATSAPP (for service cards)
@@ -1741,26 +1430,26 @@
             }
 
             const tag = category ? `[${category}]\n` : '';
-            const msg = encodeURIComponent(`Hi MD Enterprise,\n\n${tag}I have a custom service request:\n\n${text}`);
+            const msg = encodeURIComponent(`Hi MD Enterprise,\n\n${tag}I have a custom service enquiry:\n\n${text}`);
             window.open(`https://wa.me/918176917033?text=${msg}`, '_blank');
 
             if (textarea) textarea.value = '';
         };
 
         // ============================================
-        // WHATSAPP SERVICE INQUIRY (For Fixed Services)
+        // WHATSAPP SERVICE INQUIRY
         // ============================================
         window.sendServiceInquiry = function(serviceName, amount) {
             let userName = "";
-            if (currentUser && currentUserData.fullName) {
+            if (currentUser && currentUserData && currentUserData.fullName) {
                 userName = `My name is ${currentUserData.fullName}. `;
             }
 
-            let priceText = amount === 'Custom' ? 'Custom Quote' : `Starting at ₹${amount}`;
-            const message = `Hi MD Enterprise,\n\n${userName}I am interested in the "${serviceName}" service (${priceText}).\n\nPlease share more details and the booking process.`;
+            const priceLine = amount ? ` (Starting at ₹${amount})` : '';
+            const message = `Hi MD Enterprise,\n\n${userName}I would like to enquire on WhatsApp about the "${serviceName}" service${priceLine}.\n\nPlease share details and booking info.`;
             
             const encodedMessage = encodeURIComponent(message);
-            const whatsappNumber = "918176917033"; // आपका नया WhatsApp नंबर
+            const whatsappNumber = "918176917033";
             
             window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
         };
