@@ -14,9 +14,6 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f6f8; min-height: 100vh; }
 
-        /* ============================================
-           LOGIN SCREEN
-           ============================================ */
         #admin-login-screen {
             min-height: 100vh;
             display: flex;
@@ -99,9 +96,6 @@
             font-family: inherit;
         }
 
-        /* ============================================
-           DASHBOARD
-           ============================================ */
         #admin-dashboard { display: none; }
 
         .admin-header {
@@ -136,9 +130,6 @@
 
         .admin-container { max-width: 1400px; margin: 0 auto; padding: 30px 20px; }
 
-        /* ============================================
-           STATS CARDS
-           ============================================ */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -164,9 +155,6 @@
         .stat-card.danger { border-left-color: #d9534f; }
         .stat-card.danger .stat-number { color: #d9534f; }
 
-        /* ============================================
-           TABS
-           ============================================ */
         .admin-tabs {
             display: flex;
             gap: 8px;
@@ -195,9 +183,6 @@
 
         .admin-tab.active { background: linear-gradient(135deg, #0b132b, #1c2541); color: #fff; }
 
-        /* ============================================
-           SEARCH BAR
-           ============================================ */
         .admin-search-bar {
             background: #fff;
             padding: 16px 20px;
@@ -240,9 +225,6 @@
 
         .export-btn { background: #2e7d32; }
 
-        /* ============================================
-           TABLES
-           ============================================ */
         .table-container {
             background: #fff;
             border-radius: 12px;
@@ -257,6 +239,25 @@
         .admin-table th { padding: 14px 16px; text-align: left; font-weight: 700; color: #0b132b; font-size: 0.8rem; text-transform: uppercase; }
         .admin-table td { padding: 14px 16px; border-bottom: 1px solid #f0f0f0; color: #333; }
         .admin-table tbody tr:hover { background: #fafbfc; }
+
+        .pay-id-tag {
+            display: inline-block;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #0b132b;
+            background: #eef2ff;
+            border: 1px solid #c7d2fe;
+            padding: 3px 8px;
+            border-radius: 6px;
+            user-select: all;
+            word-break: break-all;
+        }
+
+        .pay-id-missing {
+            color: #999;
+            font-size: 0.78rem;
+        }
 
         .view-btn {
             padding: 6px 14px;
@@ -336,9 +337,6 @@
             font-size: 0.75rem;
         }
 
-        /* ============================================
-           USER HISTORY MODAL (FULL RECORD)
-           ============================================ */
         .history-modal-overlay {
             position: fixed;
             top: 0; left: 0;
@@ -445,6 +443,7 @@
         .history-item .info { flex: 1; min-width: 200px; }
         .history-item .title { font-weight: 700; color: #0b132b; font-size: 0.9rem; margin-bottom: 4px; }
         .history-item .details { font-size: 0.8rem; color: #666; line-height: 1.5; }
+        .history-item .pay-line { margin-top: 5px; font-size: 0.8rem; color: #0b132b; }
         .history-item .amount { font-weight: 800; color: #2e7d32; font-size: 1rem; }
         .history-item .date { font-size: 0.75rem; color: #999; margin-top: 4px; }
 
@@ -461,9 +460,6 @@
         .service-status-pending { color: #92400e; font-weight: 700; }
         .service-status-done { color: #137333; font-weight: 700; }
 
-        /* ============================================
-           MOBILE-FRIENDLY CARD VIEW
-           ============================================ */
         @media (max-width: 768px) {
             .admin-header { padding: 12px 14px; }
             .admin-header h1 { font-size: 1rem; }
@@ -569,8 +565,7 @@
             .admin-table tbody td:nth-child(2)::before { display: none; }
 
             #tab-members .admin-table tbody td:last-child,
-            #tab-orders .admin-table tbody td:last-child,
-            #tab-consultations .admin-table tbody td:last-child {
+            #tab-orders .admin-table tbody td:last-child {
                 display: flex;
                 gap: 8px;
                 padding-top: 12px;
@@ -580,8 +575,7 @@
             }
 
             #tab-members .admin-table tbody td:last-child::before,
-            #tab-orders .admin-table tbody td:last-child::before,
-            #tab-consultations .admin-table tbody td:last-child::before { display: none; }
+            #tab-orders .admin-table tbody td:last-child::before { display: none; }
 
             .admin-table tbody td .view-btn,
             .admin-table tbody td .deliver-btn { flex: 1; padding: 10px; font-size: 0.8rem; }
@@ -605,9 +599,6 @@
     </style>
 </head>
 <body>
-    <!-- ============================================
-         LOGIN SCREEN
-         ============================================ -->
     <div id="admin-login-screen">
         <div class="admin-login-box">
             <div class="icon">🔐</div>
@@ -632,9 +623,6 @@
         </div>
     </div>
 
-    <!-- ============================================
-         DASHBOARD
-         ============================================ -->
     <div id="admin-dashboard">
         <div class="admin-header">
             <h1>⚙️ Admin Dashboard</h1>
@@ -645,7 +633,6 @@
         </div>
 
         <div class="admin-container">
-            <!-- Stats Cards -->
             <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-icon">👥</div>
@@ -674,19 +661,16 @@
                 </div>
             </div>
 
-            <!-- Tabs -->
             <div class="admin-tabs">
                 <button class="admin-tab active" data-tab="members">👥 Members</button>
                 <button class="admin-tab" data-tab="plans">📦 Packages</button>
                 <button class="admin-tab" data-tab="services">🛠️ Services</button>
                 <button class="admin-tab" data-tab="orders">🛒 Orders</button>
-                <button class="admin-tab" data-tab="consultations">📋 Consultations</button>
                 <button class="admin-tab" data-tab="expiring">⏰ Expiring</button>
             </div>
 
-            <!-- Search Bar with Type Filter -->
             <div class="admin-search-bar">
-                <input type="text" id="search-input" placeholder="🔍 Search by name, phone, email, or reference ID...">
+                <input type="text" id="search-input" placeholder="🔍 Search by name, phone, email, or Payment ID...">
                 <select id="type-filter">
                     <option value="all">All Types</option>
                     <option value="members">Only Members</option>
@@ -694,7 +678,6 @@
                     <option value="expiring">Only Expiring</option>
                     <option value="services">Only Services</option>
                     <option value="orders">Only Orders</option>
-                    <option value="consultations">Only Consultations</option>
                 </select>
                 <select id="filter-select">
                     <option value="all">All Status</option>
@@ -706,7 +689,6 @@
                 <button id="export-btn" class="action-btn export-btn">📥 Export CSV</button>
             </div>
 
-            <!-- Members Tab -->
             <div id="tab-members" class="tab-content active">
                 <div class="table-container">
                     <div class="table-responsive">
@@ -730,7 +712,6 @@
                 </div>
             </div>
 
-            <!-- Packages Tab -->
             <div id="tab-plans" class="tab-content">
                 <div class="table-container">
                     <div class="table-responsive">
@@ -741,6 +722,7 @@
                                     <th>Customer</th>
                                     <th>Phone</th>
                                     <th>Package</th>
+                                    <th>Payment ID</th>
                                     <th>Price</th>
                                     <th>Purchased (Date & Time)</th>
                                     <th>Expiry</th>
@@ -748,14 +730,13 @@
                                 </tr>
                             </thead>
                             <tbody id="plans-table-body">
-                                <tr><td colspan="8"><div class="loading-state"><div class="loading-spinner"></div>Loading packages...</div></td></tr>
+                                <tr><td colspan="9"><div class="loading-state"><div class="loading-spinner"></div>Loading packages...</div></td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
             </div>
 
-            <!-- Services Tab -->
             <div id="tab-services" class="tab-content">
                 <div class="table-container">
                     <div class="table-responsive">
@@ -780,7 +761,6 @@
                 </div>
             </div>
 
-            <!-- Orders Tab -->
             <div id="tab-orders" class="tab-content">
                 <div class="table-container">
                     <div class="table-responsive">
@@ -789,6 +769,7 @@
                                 <tr>
                                     <th>#</th>
                                     <th>Order ID</th>
+                                    <th>Payment ID</th>
                                     <th>Customer</th>
                                     <th>Items</th>
                                     <th>Amount</th>
@@ -798,38 +779,13 @@
                                 </tr>
                             </thead>
                             <tbody id="orders-table-body">
-                                <tr><td colspan="8"><div class="loading-state"><div class="loading-spinner"></div>Loading orders...</div></td></tr>
+                                <tr><td colspan="9"><div class="loading-state"><div class="loading-spinner"></div>Loading orders...</div></td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
             </div>
 
-            <!-- Consultations Tab -->
-            <div id="tab-consultations" class="tab-content">
-                <div class="table-container">
-                    <div class="table-responsive">
-                        <table class="admin-table">
-                            <thead>
-                                <tr>
-                                    <th>Ref ID</th>
-                                    <th>Customer</th>
-                                    <th>Phone</th>
-                                    <th>Problem</th>
-                                    <th>Submitted (Date & Time)</th>
-                                    <th>Status</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-                            <tbody id="consultations-table-body">
-                                <tr><td colspan="7"><div class="loading-state"><div class="loading-spinner"></div>Loading consultations...</div></td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Expiring Tab -->
             <div id="tab-expiring" class="tab-content">
                 <div class="table-container">
                     <div class="table-responsive">
@@ -840,13 +796,14 @@
                                     <th>Customer</th>
                                     <th>Phone</th>
                                     <th>Package</th>
+                                    <th>Payment ID</th>
                                     <th>Expiry Date</th>
                                     <th>Days Left</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody id="expiring-table-body">
-                                <tr><td colspan="7"><div class="loading-state"><div class="loading-spinner"></div>Loading...</div></td></tr>
+                                <tr><td colspan="8"><div class="loading-state"><div class="loading-spinner"></div>Loading...</div></td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -855,9 +812,6 @@
         </div>
     </div>
 
-    <!-- ============================================
-         USER HISTORY MODAL (FULL RECORD POPUP)
-         ============================================ -->
     <div id="history-modal" class="history-modal-overlay" onclick="if(event.target === this) closeHistoryModal()">
         <div class="history-modal-box">
             <div class="history-modal-header">
@@ -895,13 +849,30 @@
         let allUsers = [];
         let allPlans = [];
         let allOrders = [];
-        let allConsultations = [];
         let allServices = [];
         let currentAdmin = null;
 
-        // ============================================
-        // DATE + TIME FORMATTERS
-        // ============================================
+        function getPaymentId(record) {
+            if (!record) return '';
+            const candidate =
+                record.razorpayPaymentId ||
+                record.razorpay_payment_id ||
+                record.paymentId ||
+                record.payment_id ||
+                record.txId ||
+                record.transactionId ||
+                (typeof record.id === 'string' && record.id.startsWith('pay_') ? record.id : '');
+            return String(candidate || '').trim();
+        }
+
+        function renderPaymentId(record) {
+            const payId = getPaymentId(record);
+            if (!payId) {
+                return '<span class="pay-id-missing">Not recorded</span>';
+            }
+            return `<span class="pay-id-tag" title="Razorpay Payment ID">${payId}</span>`;
+        }
+
         function formatDateTime(ts) {
             const fallback = { datePart: 'N/A', timePart: '', full: 'N/A' };
             if (!ts) return fallback;
@@ -952,6 +923,19 @@
             return items || 'Hardware Items';
         }
 
+        function isPackageOrder(order) {
+            if (!order) return false;
+            const rawType = String(order.itemType || order.type || '').trim().toLowerCase();
+            if (rawType === 'package' || rawType === 'subscription') return true;
+            if (order.packageName) return true;
+            const text = `${formatOrderItems(order.items)} ${order.title || ''}`.toLowerCase();
+            return text.includes('package') || text.includes('repair plan');
+        }
+
+        function getProductOrdersOnly() {
+            return allOrders.filter(o => !isPackageOrder(o));
+        }
+
         function getOrderAmount(order) {
             return Number(order.totalAmount ?? order.amount ?? 0) || 0;
         }
@@ -961,9 +945,6 @@
             return order.delivered === true || st === 'delivered';
         }
 
-        // ============================================
-        // ADMIN CHECK & AUTH OBSERVER
-        // ============================================
         async function checkAdminStatus(uid) {
             if (!db || !uid) return false;
             try {
@@ -998,9 +979,6 @@
             });
         }
 
-        // ============================================
-        // LOGIN
-        // ============================================
         loginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!auth) {
@@ -1035,9 +1013,6 @@
             loginBtn.disabled = false;
         }
 
-        // ============================================
-        // FORGOT PASSWORD
-        // ============================================
         document.getElementById('forgot-password-btn').addEventListener('click', async () => {
             loginError.style.display = 'none';
             loginSuccess.style.display = 'none';
@@ -1066,9 +1041,6 @@
             }
         });
 
-        // ============================================
-        // LOGOUT (targeted cleanup only)
-        // ============================================
         document.getElementById('admin-logout-btn').addEventListener('click', async () => {
             if (!confirm("Are you sure you want to logout?")) return;
             try {
@@ -1080,15 +1052,11 @@
             window.location.reload();
         });
 
-        // ============================================
-        // LOAD DATA
-        // ============================================
         async function loadAllData() {
             await Promise.all([
                 loadUsers(), 
                 loadPlans(), 
                 loadOrders(), 
-                loadConsultations(),
                 loadServices()
             ]);
             updateStats();
@@ -1135,22 +1103,6 @@
             }
         }
 
-        async function loadConsultations() {
-            try {
-                const snapshot = await getDocs(collection(db, "consultations"));
-                allConsultations = [];
-                snapshot.forEach(docSnap => allConsultations.push({ id: docSnap.id, ...docSnap.data() }));
-                allConsultations.sort((a, b) => {
-                    const ta = a.submittedAt?.toDate?.() || new Date(0);
-                    const tb = b.submittedAt?.toDate?.() || new Date(0);
-                    return tb - ta;
-                });
-            } catch (err) { console.error("Consultations error:", err); }
-        }
-
-        // ============================================
-        // MARK ORDER AS DELIVERED
-        // ============================================
         async function markOrderDelivered(orderId, btnEl) {
             if (!db || !orderId) return;
             if (!confirm(`Mark Order #${orderId.substring(0, 8)} as Delivered?`)) return;
@@ -1187,9 +1139,6 @@
             markOrderDelivered(orderId, btn);
         });
 
-        // ============================================
-        // STATS
-        // ============================================
         function updateStats() {
             document.getElementById('stat-total-users').textContent = allUsers.length;
 
@@ -1207,12 +1156,9 @@
             document.getElementById('stat-active-plans').textContent = activeCount;
             document.getElementById('stat-expiring-soon').textContent = expiringCount;
             document.getElementById('stat-expired').textContent = expiredCount;
-            document.getElementById('stat-total-orders').textContent = allOrders.length;
+            document.getElementById('stat-total-orders').textContent = getProductOrdersOnly().length;
         }
 
-        // ============================================
-        // HELPERS
-        // ============================================
         function getUserName(userId) {
             const user = allUsers.find(u => u.id === userId);
             return user ? (user.fullName || 'N/A') : 'Unknown';
@@ -1242,16 +1188,12 @@
             return (phone || '').replace(/\D/g, '');
         }
 
-        // ============================================
-        // RENDER TABLES
-        // ============================================
         function renderAllTables() {
             renderMembersTable();
             renderPlansTable();
             renderServicesTable();
             renderOrdersTable();
             renderExpiringTable();
-            renderConsultationsTable();
         }
 
         function renderMembersTable() {
@@ -1305,15 +1247,16 @@
             const typeFilter = document.getElementById('type-filter').value;
 
             if (typeFilter !== 'all' && typeFilter !== 'plans') {
-                tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><div class="icon">📦</div><h3>Filter set to "${typeFilter}"</h3><p>Change "All Types" to see packages</p></div></td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state"><div class="icon">📦</div><h3>Filter set to "${typeFilter}"</h3><p>Change "All Types" to see packages</p></div></td></tr>`;
                 return;
             }
 
             const filtered = allPlans.filter(p => {
                 const name = getUserName(p.userId).toLowerCase();
                 const phone = getUserPhone(p.userId);
+                const payId = getPaymentId(p).toLowerCase();
 
-                if (search && !name.includes(search) && !phone.includes(search)) return false;
+                if (search && !name.includes(search) && !phone.includes(search) && !payId.includes(search)) return false;
 
                 const daysLeft = getDaysLeft(p.expiryDate);
                 if (filter === 'active' && daysLeft <= 30) return false;
@@ -1324,7 +1267,7 @@
             });
 
             if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><div class="icon">📦</div><h3>No packages found</h3></div></td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state"><div class="icon">📦</div><h3>No packages found</h3></div></td></tr>`;
                 return;
             }
 
@@ -1341,6 +1284,7 @@
                         <td data-label="Customer"><strong>${getUserName(p.userId)}</strong></td>
                         <td data-label="Phone">${getUserPhone(p.userId)}</td>
                         <td data-label="Package">${p.planName || 'N/A'}</td>
+                        <td data-label="Payment ID">${renderPaymentId(p)}</td>
                         <td data-label="Price">₹${p.price || '0'}</td>
                         <td data-label="Purchased">${renderDateTimeCell(p.createdAt || p.startDate)}</td>
                         <td data-label="Expiry">${formatDate(p.expiryDate)}</td>
@@ -1402,18 +1346,19 @@
             const typeFilter = document.getElementById('type-filter').value;
 
             if (typeFilter !== 'all' && typeFilter !== 'orders') {
-                tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><div class="icon">🛒</div><h3>Filter set to "${typeFilter}"</h3><p>Change "All Types" to see orders</p></div></td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state"><div class="icon">🛒</div><h3>Filter set to "${typeFilter}"</h3><p>Change "All Types" to see orders</p></div></td></tr>`;
                 return;
             }
 
-            const filtered = allOrders.filter(o => {
+            const filtered = getProductOrdersOnly().filter(o => {
                 if (!search) return true;
                 const name = getUserName(o.userId).toLowerCase();
-                return name.includes(search) || o.id.toLowerCase().includes(search);
+                const payId = getPaymentId(o).toLowerCase();
+                return name.includes(search) || o.id.toLowerCase().includes(search) || payId.includes(search);
             });
 
             if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><div class="icon">🛒</div><h3>No orders yet</h3></div></td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state"><div class="icon">🛒</div><h3>No orders yet</h3></div></td></tr>`;
                 return;
             }
 
@@ -1425,6 +1370,7 @@
                     <tr>
                         <td data-label="#">${i + 1}</td>
                         <td data-label="Order ID"><strong>#${o.id.substring(0, 8)}</strong></td>
+                        <td data-label="Payment ID">${renderPaymentId(o)}</td>
                         <td data-label="Customer">${getUserName(o.userId)}</td>
                         <td data-label="Items">${formatOrderItems(o.items)}</td>
                         <td data-label="Amount">₹${getOrderAmount(o)}</td>
@@ -1446,7 +1392,7 @@
             const typeFilter = document.getElementById('type-filter').value;
 
             if (typeFilter !== 'all' && typeFilter !== 'expiring' && typeFilter !== 'plans') {
-                tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><div class="icon">⏰</div><h3>Filter set to "${typeFilter}"</h3><p>Change "All Types" or "Only Expiring" to see expiring packages</p></div></td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><div class="icon">⏰</div><h3>Filter set to "${typeFilter}"</h3><p>Change "All Types" or "Only Expiring" to see expiring packages</p></div></td></tr>`;
                 return;
             }
 
@@ -1458,7 +1404,7 @@
                 .sort((a, b) => getDaysLeft(a.expiryDate) - getDaysLeft(b.expiryDate));
 
             if (expiring.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><div class="icon">✅</div><h3>No packages expiring soon</h3></div></td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><div class="icon">✅</div><h3>No packages expiring soon</h3></div></td></tr>`;
                 return;
             }
 
@@ -1473,6 +1419,7 @@
                         <td data-label="Customer"><strong>${getUserName(p.userId)}</strong></td>
                         <td data-label="Phone">${phone}</td>
                         <td data-label="Package">${p.planName || 'N/A'}</td>
+                        <td data-label="Payment ID">${renderPaymentId(p)}</td>
                         <td data-label="Expiry">${formatDate(p.expiryDate)}</td>
                         <td data-label="Days Left"><span class="badge badge-warning">⏳ ${daysLeft} days</span></td>
                         <td data-label="Action"><a href="${waLink}" target="_blank" style="color: #25d366; font-weight: 700; text-decoration: none;">💬 Remind</a></td>
@@ -1481,65 +1428,6 @@
             }).join('');
         }
 
-        function renderConsultationsTable() {
-            const tbody = document.getElementById('consultations-table-body');
-            if (!tbody) return;
-
-            const search = (document.getElementById('search-input').value || '').toLowerCase();
-            const typeFilter = document.getElementById('type-filter').value;
-
-            if (typeFilter !== 'all' && typeFilter !== 'consultations') {
-                tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><div class="icon">📋</div><h3>Filter set to "${typeFilter}"</h3><p>Change "All Types" to see consultations</p></div></td></tr>`;
-                return;
-            }
-
-            const filtered = allConsultations.filter(c => {
-                if (!search) return true;
-                return (
-                    (c.fullName || '').toLowerCase().includes(search) ||
-                    (c.phone || '').includes(search) ||
-                    (c.referenceId || '').toLowerCase().includes(search)
-                );
-            });
-
-            if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><div class="icon">📋</div><h3>No consultations found</h3></div></td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = filtered.map(c => {
-                const statusBadge = c.status === 'completed'
-                    ? '<span class="badge badge-active">✅ Completed</span>'
-                    : '<span class="badge badge-warning">⏳ Pending</span>';
-
-                const problem = c.problemDescription || 'N/A';
-                const shortProblem = problem.length > 40 ? problem.substring(0, 40) + '...' : problem;
-
-                return `
-                    <tr>
-                        <td data-label="Ref ID"><strong style="color:#0b132b;font-family:monospace;">${c.referenceId || 'N/A'}</strong></td>
-                        <td data-label="Customer">
-                            <strong>${c.fullName || 'N/A'}</strong><br>
-                            <small style="color:#666;">📞 ${c.phone || 'N/A'}</small>
-                        </td>
-                        <td data-label="Phone">${c.phone || 'N/A'}</td>
-                        <td data-label="Problem">${shortProblem}</td>
-                        <td data-label="Submitted">${renderDateTimeCell(c.submittedAt)}</td>
-                        <td data-label="Status">${statusBadge}</td>
-                        <td>
-                            ${c.fileUrl ? `<a href="${c.fileUrl}" target="_blank" class="view-btn" style="margin-right:5px; text-decoration:none; background:#007bff; color:#fff;">📄 Slip</a>` : ''}
-                            <a href="https://wa.me/91${(c.phone || '').replace(/\D/g,'')}?text=Hi%20${encodeURIComponent(c.fullName)},%20we%20have%20received%20your%20consultation%20request%20(${c.referenceId})." target="_blank" class="whatsapp-small">
-                                💬 Chat
-                            </a>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        // ============================================
-        // TAB SWITCHING & FILTERS
-        // ============================================
         document.querySelectorAll('.admin-tab').forEach(tab => {
             tab.addEventListener('click', () => {
                 document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
@@ -1555,7 +1443,6 @@
             renderServicesTable();
             renderOrdersTable();
             renderExpiringTable();
-            renderConsultationsTable();
         });
 
         document.getElementById('filter-select').addEventListener('change', () => {
@@ -1569,7 +1456,6 @@
             renderServicesTable();
             renderOrdersTable();
             renderExpiringTable();
-            renderConsultationsTable();
         });
 
         document.getElementById('refresh-btn').addEventListener('click', async () => {
@@ -1579,9 +1465,6 @@
             btn.textContent = '🔄 Refresh';
         });
 
-        // ============================================
-        // EXPORT CSV
-        // ============================================
         document.getElementById('export-btn').addEventListener('click', () => {
             const activeTab = document.querySelector('.admin-tab.active').dataset.tab;
             const search = (document.getElementById('search-input').value || '').toLowerCase();
@@ -1607,7 +1490,8 @@
                 const filtered = allPlans.filter(p => {
                     const name = getUserName(p.userId).toLowerCase();
                     const phone = getUserPhone(p.userId);
-                    if (search && !name.includes(search) && !phone.includes(search)) return false;
+                    const payId = getPaymentId(p).toLowerCase();
+                    if (search && !name.includes(search) && !phone.includes(search) && !payId.includes(search)) return false;
                     const daysLeft = getDaysLeft(p.expiryDate);
                     if (activeTab === 'expiring') return daysLeft > 0 && daysLeft <= 30;
                     if (filter === 'active' && daysLeft <= 30) return false;
@@ -1616,12 +1500,12 @@
                     return true;
                 });
                 if (filtered.length === 0) { alert("No data to export."); return; }
-                csv = "Customer,Phone,Package,Price,Purchased,Expiry,Status\n";
+                csv = "Customer,Phone,Package,Payment ID,Price,Purchased,Expiry,Status\n";
                 filtered.forEach(p => {
                     const daysLeft = getDaysLeft(p.expiryDate);
                     const status = daysLeft <= 0 ? 'Expired' : (daysLeft <= 30 ? 'Expiring Soon' : 'Active');
                     const purchased = formatDateTime(p.createdAt || p.startDate).full;
-                    csv += `"${getUserName(p.userId)}","${getUserPhone(p.userId)}","${p.planName || ''}","${p.price || ''}","${purchased}","${formatDate(p.expiryDate)}","${status}"\n`;
+                    csv += `"${getUserName(p.userId)}","${getUserPhone(p.userId)}","${p.planName || ''}","${getPaymentId(p)}","${p.price || ''}","${purchased}","${formatDate(p.expiryDate)}","${status}"\n`;
                 });
             } else if (activeTab === 'services') {
                 if (allServices.length === 0) { alert("No data to export."); return; }
@@ -1631,25 +1515,18 @@
                     csv += `"${getUserName(s.userId)}","${getUserPhone(s.userId)}","${s.serviceType || ''}","${s.category || ''}","${booked}","${s.status || 'Pending'}"\n`;
                 });
             } else if (activeTab === 'orders') {
-                const filtered = allOrders.filter(o => 
+                const filtered = getProductOrdersOnly().filter(o => 
                     !search || 
                     getUserName(o.userId).toLowerCase().includes(search) || 
-                    o.id.toLowerCase().includes(search)
+                    o.id.toLowerCase().includes(search) ||
+                    getPaymentId(o).toLowerCase().includes(search)
                 );
                 if (filtered.length === 0) { alert("No data to export."); return; }
-                csv = "Order ID,Customer,Items,Amount,Status,Ordered\n";
+                csv = "Order ID,Payment ID,Customer,Items,Amount,Status,Ordered\n";
                 filtered.forEach(o => {
                     const items = formatOrderItems(o.items).replace(/"/g, '""');
                     const ordered = formatDateTime(o.createdAt).full;
-                    csv += `"#${o.id.substring(0, 8)}","${getUserName(o.userId)}","${items}","${getOrderAmount(o)}","${isOrderDelivered(o) ? 'Delivered' : (o.status || 'Pending')}","${ordered}"\n`;
-                });
-            } else if (activeTab === 'consultations') {
-                if (allConsultations.length === 0) { alert("No data to export."); return; }
-                csv = "Ref ID,Name,Phone,Email,Problem,Submitted,Status\n";
-                allConsultations.forEach(c => {
-                    const problem = (c.problemDescription || '').replace(/"/g, '""');
-                    const submitted = formatDateTime(c.submittedAt).full;
-                    csv += `"${c.referenceId || ''}","${c.fullName || ''}","${c.phone || ''}","${c.email || ''}","${problem}","${submitted}","${c.status || ''}"\n`;
+                    csv += `"#${o.id.substring(0, 8)}","${getPaymentId(o)}","${getUserName(o.userId)}","${items}","${getOrderAmount(o)}","${isOrderDelivered(o) ? 'Delivered' : (o.status || 'Pending')}","${ordered}"\n`;
                 });
             }
 
@@ -1662,9 +1539,6 @@
             window.URL.revokeObjectURL(url);
         });
 
-        // ============================================
-        // VIEW USER HISTORY (FULL RECORD)
-        // ============================================
         window.viewUserHistory = function(userId) {
             const user = allUsers.find(u => u.id === userId);
             if (!user) {
@@ -1673,14 +1547,16 @@
             }
 
             const userPlans = allPlans.filter(p => p.userId === userId);
-            const userOrders = allOrders.filter(o => o.userId === userId);
-            const userConsultations = allConsultations.filter(c => c.userId === userId);
+            const userOrders = allOrders.filter(o => o.userId === userId && !isPackageOrder(o));
             const userServices = allServices.filter(s => s.userId === userId);
 
-            let totalSpent = 0;
-            userPlans.forEach(p => { totalSpent += Number(p.price) || 0; });
-            userOrders.forEach(o => { totalSpent += getOrderAmount(o); });
+            let packageSpent = 0;
+            userPlans.forEach(p => { packageSpent += Number(p.price) || 0; });
 
+            let orderSpent = 0;
+            userOrders.forEach(o => { orderSpent += getOrderAmount(o); });
+
+            const totalSpent = packageSpent + orderSpent;
             const activePlans = userPlans.filter(p => getDaysLeft(p.expiryDate) > 0).length;
 
             const html = `
@@ -1699,7 +1575,7 @@
                 <div class="user-stats-grid">
                     <div class="user-stat-card">
                         <div class="value">₹${totalSpent}</div>
-                        <div class="label">Total Spent</div>
+                        <div class="label">Total Spent (Pkg ₹${packageSpent} + Ord ₹${orderSpent})</div>
                     </div>
                     <div class="user-stat-card">
                         <div class="value">${activePlans}</div>
@@ -1707,11 +1583,7 @@
                     </div>
                     <div class="user-stat-card">
                         <div class="value">${userOrders.length}</div>
-                        <div class="label">Orders</div>
-                    </div>
-                    <div class="user-stat-card">
-                        <div class="value">${userConsultations.length}</div>
-                        <div class="label">Consultations</div>
+                        <div class="label">Product Orders</div>
                     </div>
                     <div class="user-stat-card">
                         <div class="value">${userServices.length}</div>
@@ -1720,7 +1592,7 @@
                 </div>
 
                 <div class="history-section">
-                    <h4>📦 Purchase History (${userPlans.length})</h4>
+                    <h4>📦 Package History (${userPlans.length})</h4>
                     ${userPlans.length === 0 ? '<div class="no-history">No packages purchased yet</div>' : 
                         userPlans.map(p => {
                             const daysLeft = getDaysLeft(p.expiryDate);
@@ -1730,6 +1602,7 @@
                                     <div class="info">
                                         <div class="title">${p.planName || 'Package'}</div>
                                         <div class="details">Status: ${status} • ${p.remainingVisits || 'N/A'} visits</div>
+                                        <div class="pay-line">💳 Payment ID: ${renderPaymentId(p)}</div>
                                         <div class="date">📅 Purchased: ${formatDateTime(p.createdAt || p.startDate).full}</div>
                                         <div class="date">⏳ Expires: ${formatDate(p.expiryDate)}</div>
                                     </div>
@@ -1756,33 +1629,17 @@
                 </div>
 
                 <div class="history-section">
-                    <h4>🛒 Order History (${userOrders.length})</h4>
+                    <h4>🛒 Product Order History (${userOrders.length})</h4>
                     ${userOrders.length === 0 ? '<div class="no-history">No orders yet</div>' :
                         userOrders.map(o => `
                             <div class="history-item">
                                 <div class="info">
                                     <div class="title">Order #${o.id.substring(0, 8)}</div>
                                     <div class="details">${formatOrderItems(o.items)} • Status: ${isOrderDelivered(o) ? 'Delivered' : (o.status || 'Pending')}</div>
+                                    <div class="pay-line">💳 Payment ID: ${renderPaymentId(o)}</div>
                                     <div class="date">📅 Ordered: ${formatDateTime(o.createdAt).full}</div>
                                 </div>
                                 <div class="amount">₹${getOrderAmount(o)}</div>
-                            </div>
-                        `).join('')
-                    }
-                </div>
-
-                <div class="history-section">
-                    <h4>📋 Consultation Requests (${userConsultations.length})</h4>
-                    ${userConsultations.length === 0 ? '<div class="no-history">No consultation requests yet</div>' :
-                        userConsultations.map(c => `
-                            <div class="history-item">
-                                <div class="info">
-                                    <div class="title">${c.referenceId || 'Consultation'}</div>
-                                    <div class="details">Problem: ${(c.problemDescription || '').substring(0, 80)}${(c.problemDescription || '').length > 80 ? '...' : ''}</div>
-                                    <div class="date">📅 Submitted: ${formatDateTime(c.submittedAt).full}</div>
-                                    <div class="date">Status: ${c.status || 'Pending'}</div>
-                                </div>
-                                ${c.fileUrl ? `<a href="${c.fileUrl}" target="_blank" class="view-btn" style="text-decoration:none;background:#007bff;color:#fff;font-size:0.75rem;padding:8px 12px;">📄 Slip</a>` : ''}
                             </div>
                         `).join('')
                     }
